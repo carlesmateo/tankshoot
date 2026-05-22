@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tank Assault — UFO Shooter</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HUD (always visible during play) -->
+  <div id="hud">
+    <div id="hud-score">SCORE<br><span id="score-val">0</span></div>
+    <div id="hud-wave">WAVE<br><span id="wave-val">1</span></div>
+    <div id="hud-lives">LIVES<br><span id="lives-val">&#x2665;&#x2665;&#x2665;</span></div>
+  </div>
+
+  <!-- Crosshair -->
+  <div id="crosshair"></div>
+
+  <!-- Start / Pause overlay -->
+  <div id="overlay">
+    <h1 id="overlay-title">TANK ASSAULT</h1>
+    <p id="overlay-sub">UFO INVASION</p>
+    <p id="overlay-controls">
+      <strong>WASD</strong> Move &nbsp;|&nbsp; <strong>Mouse</strong> Aim &nbsp;|&nbsp;
+      <strong>Click / Space</strong> Fire
+    </p>
+    <button id="overlay-btn">CLICK TO START</button>
+  </div>
+
+  <!-- Wave announcement -->
+  <div id="wave-msg" class="hidden"></div>
+
+  <!-- Hit flash overlay -->
+  <div id="hit-flash"></div>
+
+  <!-- Game Over -->
+  <div id="gameover" class="hidden">
+    <h1>GAME OVER</h1>
+    <p id="final-score"></p>
+    <button onclick="location.reload()">PLAY AGAIN</button>
+  </div>
+
+  <!-- Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <!-- Game scripts (order matters — no module bundler) -->
+  <script src="js/Particles.js"></script>
+  <script src="js/Bullet.js"></script>
+  <script src="js/UFO.js"></script>
+  <script src="js/Tank.js"></script>
+  <script src="js/Terrain.js"></script>
+  <script src="js/Game.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

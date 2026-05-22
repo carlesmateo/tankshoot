@@ -1,0 +1,169 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  overflow: hidden;
+  background: #000;
+  font-family: 'Courier New', Courier, monospace;
+  color: #00e5ff;
+  user-select: none;
+}
+
+canvas {
+  display: block;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+}
+
+/* ── HUD ─────────────────────────────────────────────── */
+#hud {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 28px;
+  pointer-events: none;
+  z-index: 10;
+}
+#hud > div {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+#hud span {
+  display: block;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 12px #00e5ff, 0 0 24px #00e5ff66;
+  margin-top: 2px;
+}
+#lives-val { letter-spacing: 0.2em; color: #ff4444; text-shadow: 0 0 12px #ff444488; }
+
+/* ── Crosshair ───────────────────────────────────────── */
+#crosshair {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px; height: 22px;
+  pointer-events: none;
+  z-index: 10;
+}
+#crosshair::before,
+#crosshair::after {
+  content: '';
+  position: absolute;
+  background: rgba(255,255,255,0.7);
+  border-radius: 1px;
+}
+#crosshair::before { width: 2px; height: 100%; left: 50%; transform: translateX(-50%); }
+#crosshair::after  { width: 100%; height: 2px; top: 50%; transform: translateY(-50%); }
+
+/* ── Overlay (start / pause) ─────────────────────────── */
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: radial-gradient(ellipse at center, #0d0d2a 0%, #000010 100%);
+  z-index: 100;
+}
+#overlay-title {
+  font-size: clamp(40px, 8vw, 80px);
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 30px #00e5ff, 0 0 60px #00e5ff55;
+  color: #00e5ff;
+}
+#overlay-sub {
+  font-size: clamp(14px, 3vw, 22px);
+  letter-spacing: 0.4em;
+  color: #76ff03;
+  text-shadow: 0 0 15px #76ff0388;
+  margin-bottom: 10px;
+}
+#overlay-controls {
+  font-size: 13px;
+  color: #aaa;
+  letter-spacing: 0.05em;
+}
+#overlay-btn, #gameover button {
+  margin-top: 20px;
+  padding: 14px 40px;
+  background: transparent;
+  border: 2px solid #00e5ff;
+  color: #00e5ff;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+#overlay-btn:hover, #gameover button:hover {
+  background: #00e5ff22;
+  box-shadow: 0 0 20px #00e5ff55;
+}
+
+/* ── Wave announcement ───────────────────────────────── */
+#wave-msg {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(24px, 5vw, 52px);
+  letter-spacing: 0.25em;
+  color: #fff;
+  text-shadow: 0 0 20px #76ff03, 0 0 40px #76ff0344;
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
+  animation: fadeSlide 0.4s ease-out;
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ── Game Over ───────────────────────────────────────── */
+#gameover {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: rgba(0,0,0,0.85);
+  z-index: 100;
+}
+#gameover h1 {
+  font-size: clamp(36px, 8vw, 72px);
+  letter-spacing: 0.2em;
+  color: #ff4444;
+  text-shadow: 0 0 30px #ff444488;
+}
+#final-score {
+  font-size: 22px;
+  color: #00e5ff;
+  letter-spacing: 0.1em;
+}
+
+/* ── Hit flash ───────────────────────────────────────── */
+#hit-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  background: rgba(255, 30, 30, 0.42);
+  opacity: 0;
+  transition: opacity 0.12s ease-out;
+}
+#hit-flash.active { opacity: 1; }
+
+/* ── Utilities ───────────────────────────────────────── */
+.hidden { display: none !important; }
